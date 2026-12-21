@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer room &amp; GitHub City | David Li</title>
+  <meta name="description" content="Explore David Li’s 3D developer room and a city built from public GitHub activity.">
+  <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/explore.html">
+  <link rel="icon" href="img/art/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+    } catch {}
+  </script>
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="architecture.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="local-ai.js"></script>
+  <script defer src="chatbot.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#mainContent">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="David Li, home"><img src="img/art/mark.svg" width="34" height="34" alt="">David Li</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="explore.html" aria-current="page">Explore</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="recruiter.html">For recruiters</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
+        <a class="button secondary contact-link" href="contact.html">Contact <span data-icon="external"></span></a>
+        <button class="icon-button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="mainContent" class="wrap explore">
+    <div class="explore-head">
+      <h1 id="experience">Developer room<span>.</span></h1>
+      <nav class="switcher" aria-label="Explore views">
+        <a href="#room" aria-current="page">3D room</a><a href="#city">GitHub City</a>
+      </nav>
+    </div>
+    <section id="room-view" aria-label="Developer room">
+      <div class="room-stage">
+        <div id="world"><p role="status" class="world-load">Setting up the room…</p></div>
+        <div class="room-controls" aria-label="Camera controls">
+          <button data-camera="left" aria-label="Rotate left">↶</button>
+          <button data-camera="right" aria-label="Rotate right">↷</button>
+          <button data-camera="out" aria-label="Zoom out">−</button>
+          <button data-camera="in" aria-label="Zoom in">+</button>
+          <button data-camera="reset">Reset</button>
+        </div>
+        <div class="room-hint">Drag to rotate · Select an object</div>
+      </div>
+      <nav class="room-places" aria-label="Room objects">
+        <a href="projects.html">Monitor <span>Projects</span></a>
+        <a href="#city">Window <span>GitHub City</span></a>
+        <a href="about.html#Journey">Photos <span>Journal</span></a>
+        <a href="resume.html">Bookshelf <span>Resume</span></a>
+        <button id="room-chat">Pip <span>Ask a question</span></button>
+      </nav>
+    </section>
+    <section id="city-view" aria-label="GitHub City" hidden>
+      <div id="city-stage">
+        <div class="city-key">Public repositories <span>·</span> Davidyili230</div>
+        <div id="towers" role="group" aria-label="Choose a repository"></div>
+      </div>
+      <div class="city-info">
+        <div class="repo-info" aria-live="polite"></div>
+        <div class="city-source">
+          <label>Repository<select id="repo-select"></select></label>
+          <p id="freshness" role="status"></p>
+          <button id="refresh-city" class="more">Refresh from GitHub</button>
+        </div>
+      </div>
+      <details class="city-notes"><summary>How to read the skyline</summary>
+        <p>The skyline shows up to 12 of David’s public repositories, ordered by most recent push. Each building represents one repository. Forks are excluded. Height and window lights grow with the number of commits on its default branch, including contributions from collaborators. Heights are scaled so smaller projects remain visible. Select a building for exact counts.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="signature"><span id="copyright">© 2026 David Li</span>
+      <button class="terminal-trigger" aria-label="Open portfolio terminal" aria-keyshortcuts="`" title="Portfolio terminal (backtick)">&gt;_</button>
+    </div>
+    <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
+    <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
+  </footer>
+</body>
+</html>

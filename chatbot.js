@@ -100,6 +100,7 @@
       }));
     }
 
+    kb.work = r?.projects || [];
     if (r?.education) kb.education = r.education;
     if (r?.summary) kb.summary = r.summary;
     if (Array.isArray(r?.certifications)) kb.certifications = r.certifications;
@@ -194,7 +195,7 @@
           `**${KB.name}** — most people call him David, but his legal name is Yi Li.${more("About", `${P.about}#Question`)}`,
       },
       {
-        keywords: ["location", "live", "lives", "based", "city", "where is he", "where do you live", "where are you", "from", "brooklyn", "nyc", "new york"],
+        keywords: ["location", "lives", "where is he based", "based in", "city", "where is he", "where do you live", "where are you", "where is he from", "brooklyn", "nyc", "new york"],
         response: () => `David is based in **${KB.location}**.${more("Contact", P.contact)}`,
       },
       {
@@ -242,7 +243,7 @@
 
       // ---- Individual projects ----
       {
-        keywords: ["mealfinder", "meal finder", "spoonacular", "recipe app", "recipes"],
+        keywords: ["mealfinder", "meal finder", "spoonacular", "recipe app", "recipes", "meal", "groceries", "ingredients", "pantry"],
         response: () => {
           const m = KB.projects.find((x) => /mealfinder/i.test(x.name));
           if (!m) return `MealFinder is David's iOS recipe app.${more("Projects", P.projects)}`;
@@ -266,7 +267,7 @@
         },
       },
       {
-        keywords: ["companion care", "companion"],
+        keywords: ["companion care", "companion", "pet care", "pet health", "pets", "companioncare"],
         response: () => {
           const m = KB.projects.find((x) => /companion/i.test(x.name));
           if (!m) return `Companion Care is a web app connecting users with care services.${more("Projects", P.projects)}`;
@@ -502,9 +503,16 @@
         page: P.projects,
         label: "Projects",
         link: p.link,
+        topic: p.name,
       });
     });
 
+    for (const project of KB.work || []) {
+      project.bullets.forEach(bullet => docs.push({
+        text: project.name + " — " + bullet, prefix: "Project experience", page: P.resume + "#Projects", label: "Resume"
+      }));
+    }
+    docs.push({text: Object.values(KB.education).join(" · "), prefix:"Education", page:P.resume, label:"Resume"});
     KB.experience.forEach((e) => {
       docs.push({
         text: `${e.role} ${e.company} ${(e.bullets || []).join(" ")}`,
@@ -586,7 +594,7 @@
     return re.test(msg);
   }
 
-  function getResponse(input) {
+  function getResponse(input, matched) {
     const msg = input.toLowerCase().trim();
 
     // 1) Intent matching — best-scoring fact wins.
@@ -606,7 +614,7 @@
     if (best && bestScore >= 3) return best.response();
 
     // 2) Fuzzy fallback — free-text search across all KB content.
-    const hit = fuzzySearch(input);
+    const hit = matched?.similarity >= .49 ? matched : fuzzySearch(input);
     if (hit) {
       const linkRow = hit.link
         ? `\n\n${ext("Open link", hit.link)} · ${linkTo(`More on ${hit.label}`, hit.page)}`
@@ -731,7 +739,26 @@
     inputArea.appendChild(input);
     inputArea.appendChild(sendBtn);
 
+    const aiBar=document.createElement('div');
+    aiBar.className='pip-mode';
+    aiBar.innerHTML='<span role="status">On-device search</span><button hidden></button>';
+    const modeLabel=aiBar.querySelector('span');
+    const modeButton=aiBar.querySelector('button');
+    let generative=false, capability, running;
+    function setMode() {
+      modeLabel.textContent=generative?'On-device AI · Check answers':'On-device search';
+      modeButton.hidden=!['available','downloadable','downloading'].includes(capability);
+      modeButton.textContent=generative?'Use search':capability==='available'?'Enable AI':'Set up AI';
+    }
+    modeButton.onclick=()=>{
+      if(running){running.abort();return;}
+      if(!generative && capability!=='available' && !confirm("Your browser may need to download a model of several GB. Continue on this device?"))return;
+      generative=!generative;
+      setMode();
+      if(generative && capability!=='available')modeLabel.textContent='Model downloads on your next question';
+    };
     chatWin.appendChild(header);
+    chatWin.appendChild(aiBar);
     chatWin.appendChild(msgs);
     chatWin.appendChild(quickReplies);
     chatWin.appendChild(inputArea);
@@ -769,7 +796,10 @@
       bubble.setAttribute("aria-label", open ? "Close chat assistant" : "Open chat assistant");
       bubble.setAttribute("aria-expanded", String(open));
       if (open) {
-        ready ||= loadKnowledge();
+        if(!ready){
+          ready=loadKnowledge();
+          portfolioAI.availability().then(value=>{capability=value;setMode();});
+        }
         msgs.scrollTop = msgs.scrollHeight;
         input.focus();
         setMenu(false);
@@ -823,7 +853,7 @@
     function renderMessage(text, type) {
       const div = document.createElement("div");
       div.className = `chat-message ${type}`;
-      if (type === "user") {
+      if (type === "user" || type === "local") {
         div.textContent = text;
       } else {
         div.innerHTML = formatBotText(text);
@@ -851,7 +881,7 @@
       return el;
     }
 
-    function sendMessage(text) {
+    async function sendMessage(text) {
       if (isResponding) return;
       const trimmed = text.slice(0, MAX_INPUT_LEN);
       addMessage(trimmed, "user");
@@ -861,20 +891,56 @@
       avatar.classList.remove("listening");
       avatar.classList.add("thinking");
       showTyping();
-      Promise.all([ready, new Promise(resolve => setTimeout(resolve, 300))]).then(() => {
-        if (typingEl) {
-          typingEl.remove();
-          typingEl = null;
+      try {
+        await ready;
+        const docs=buildCorpus();
+        let matches=[];
+        try {
+          const rank=await portfolioAI.ranker();
+          const followUp=/\b(it|that project|its|that app|that role|the same)\b/i.test(trimmed);
+          const previousQuestion=followUp && history.filter(m=>m.type==='user').at(-2)?.text;
+          matches=rank(previousQuestion ? previousQuestion+' '+trimmed : trimmed,docs);
+        } catch {modeLabel.textContent="Keyword search · Local model unavailable";}
+        if(generative){
+          running=new AbortController();
+          modeButton.textContent="Cancel";
+          modeLabel.textContent="Thinking on this device…";
+          const timer=setTimeout(()=>running?.abort(),capability==='available'?30000:180000);
+          try {
+            const previous=history.filter(m=>m.type==='user').slice(-3,-1).map(m=>m.text);
+            const facts=[
+              KB.name, KB.about, KB.location, KB.email,
+              ...KB.projects.map(p=>p.name+" — "+p.tech),
+              ...KB.technicalSkills.map(s=>s.label+" — "+s.value),
+              ...matches.slice(0,5).map(m=>m.text.slice(0,640))
+            ];
+            const answer=await portfolioAI.generate(trimmed,facts,previous,running.signal,
+              percent=>modeLabel.textContent='Downloading model · '+percent+'%');
+            capability='available';
+            addMessage(answer,'local');
+            if(matches.length) addMessage(linkTo('Related '+matches[0].label,matches[0].page),'bot');
+            setMode();
+            return;
+          }catch{
+            generative=false;
+            setMode();
+            modeLabel.textContent=running.signal.aborted?'AI stopped · Search results':'AI unavailable · Search results';
+          }finally{clearTimeout(timer);running=null;}
         }
+        addMessage(getResponse(trimmed,matches[0]),"bot");
+      }catch{
+        addMessage("I couldn’t load that answer. Try another question or open the Projects page.","bot");
+      }finally{
+        typingEl?.remove();
+        typingEl=null;
         avatar.classList.remove("thinking");
         avatar.classList.add("answered");
         setTimeout(() => avatar.classList.remove("answered"), 650);
-        addMessage(getResponse(trimmed), "bot");
         isResponding = false;
         input.readOnly = false;
         sendBtn.disabled = false;
         if (!chatWin.hidden && widget.contains(document.activeElement)) input.focus();
-      });
+      }
     }
   }
 

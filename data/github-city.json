@@ -1,0 +1,86 @@
+{
+  "at": 1797877543108,
+  "rows": [
+    {
+      "name": "Personal-Website",
+      "language": "JavaScript",
+      "pushed": "2026-12-21T08:02:48Z",
+      "stars": 1,
+      "branch": "main",
+      "count": 145,
+      "latest": "2026-08-03T04:52:02Z"
+    },
+    {
+      "name": "StockPing",
+      "language": "JavaScript",
+      "pushed": "2026-10-23T22:27:38Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 89,
+      "latest": "2026-10-23T22:27:38Z"
+    },
+    {
+      "name": "ai201-project3-takemeter",
+      "language": "Jupyter Notebook",
+      "pushed": "2026-07-13T18:59:16Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 7,
+      "latest": "2026-07-13T18:59:13Z"
+    },
+    {
+      "name": "ai201-project4-provenance-guard",
+      "language": "Python",
+      "pushed": "2026-07-05T04:56:24Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 7,
+      "latest": "2026-07-05T04:56:21Z"
+    },
+    {
+      "name": "CompanionCare",
+      "language": "JavaScript",
+      "pushed": "2026-05-20T01:00:14Z",
+      "stars": 2,
+      "branch": "main",
+      "count": 495,
+      "latest": "2026-05-20T01:00:13Z"
+    },
+    {
+      "name": "applied-ai-system-project",
+      "language": "Python",
+      "pushed": "2026-04-27T05:21:14Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 23,
+      "latest": "2026-04-27T05:21:10Z"
+    },
+    {
+      "name": "CSCI-39548",
+      "language": "HTML",
+      "pushed": "2025-07-07T05:52:45Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 20,
+      "latest": "2025-07-07T05:52:41Z"
+    },
+    {
+      "name": "Hunter-Hackathon-2025",
+      "language": "JavaScript",
+      "pushed": "2025-05-04T16:09:33Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 7,
+      "latest": "2025-05-04T16:09:30Z"
+    },
+    {
+      "name": "Davidyili230",
+      "language": null,
+      "pushed": "2025-04-03T08:20:02Z",
+      "stars": 0,
+      "branch": "main",
+      "count": 7,
+      "latest": "2025-04-03T08:20:02Z"
+    }
+  ]
+}

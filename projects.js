@@ -43,7 +43,7 @@ function showProject(project, tryFirst = false) {
     <div class="case-controls">
       <div role="group" aria-label="Project view">
         <button data-view="story">Case study</button>
-        ${study ? '<button data-view="demo">Try demo</button>' : ''}
+        ${study ? '<button data-view="demo">Try demo</button><button data-view="system">Architecture</button>' : ''}
       </div>
       <a class="more" href="${link}" ${newTab}>${action} ${icon('external')}</a>
     </div>
@@ -55,6 +55,7 @@ function showProject(project, tryFirst = false) {
         <h3>The result</h3><p>${study.result}</p>` : `<p>${description}</p>`}
       ${title === 'Personal Website' ? `<a class="more" href="https://github.com/Davidyili230/Personal-Website" ${newTab}>Source code ${icon('github')}</a>` : ''}
     </section>
+    <section class="architecture" hidden></section>
     <section class="case-demo" hidden>
       <div class="demo-head"><span>Interactive sample · Local only</span><button class="more reset">Reset</button></div>
       <div class="sandbox"></div>
@@ -63,16 +64,20 @@ function showProject(project, tryFirst = false) {
   dialog.className = 'project-dialog';
   const sandbox = dialog.querySelector('.sandbox');
   const views = dialog.querySelectorAll('[data-view]');
-  function switchView(demo) {
-    views.forEach(b => b.setAttribute('aria-pressed', String(demo === (b.dataset.view === 'demo'))));
-    dialog.querySelector('.case-story').hidden = demo;
-    dialog.querySelector('.case-demo').hidden = !demo;
-    if (demo && !sandbox.hasChildNodes()) study.demo(sandbox);
+  const system = dialog.querySelector('.architecture');
+  function switchView(view) {
+    views.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
+    dialog.querySelector('.case-story').hidden = view !== 'story';
+    dialog.querySelector('.case-demo').hidden = view !== 'demo';
+    system.hidden = view !== 'system';
+    if (system.hidden) system.dispatchEvent(new Event('hide-flow'));
+    if (view === 'demo' && !sandbox.hasChildNodes()) study.demo(sandbox);
+    if (view === 'system' && !system.hasChildNodes()) renderSystem(system, title);
     dialog.scrollTop = 0;
   }
-  views.forEach(b => b.onclick = () => switchView(b.dataset.view === 'demo'));
+  views.forEach(b => b.onclick = () => switchView(b.dataset.view));
   dialog.querySelector('.reset').onclick = () => study.demo(sandbox);
-  switchView(Boolean(study && tryFirst));
+  switchView(study && tryFirst ? 'demo' : 'story');
 }
 
 function petDemo(root) {

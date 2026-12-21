@@ -16,10 +16,14 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="chatbot.css">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="architecture.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="script.js"></script>
   <script defer src="studio.js"></script>
+  <script defer src="local-ai.js"></script>
   <script defer src="chatbot.js"></script>
+  <script defer src="recruiter.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#mainContent">Skip to content</a>
@@ -29,6 +33,7 @@
       <nav id="navigation" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
+        <a href="explore.html">Explore</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
         <a href="recruiter.html" aria-current="page">For recruiters</a>
@@ -52,6 +57,16 @@
         <a class="button secondary" href="contact.html">Contact David <span data-icon="external"></span></a>
       </div>
     </div>
+    <details class="matcher">
+      <summary><span><strong>Match a job description</strong><small>Find relevant projects and skills with on-device AI</small></span><span aria-hidden="true">+</span></summary>
+      <div class="match-body">
+        <label>Job description<textarea id="posting" rows="5" maxlength="12000" placeholder="Paste a job description or list the skills you’re looking for…" autocomplete="off" spellcheck="false"></textarea></label>
+        <p id="local-note">Runs in this tab. The text stays on this device and isn’t saved.</p>
+        <div class="match-actions"><button class="button" id="analyze">Find evidence <span data-icon="right"></span></button><button id="example" class="more">Try example</button><button id="clear-post">Clear</button></div>
+        <p role="status" id="match-status"></p>
+        <div id="evidence"></div>
+      </div>
+    </details>
     <div class="hiring-grid">
       <div>
         <section><div class="section-title"><h2>Selected work</h2><a href="projects.html" class="more">All projects <span data-icon="right"></span></a></div>

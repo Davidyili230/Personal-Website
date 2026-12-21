@@ -31,7 +31,7 @@ The site is designed to be **fast, responsive, accessible, and SEO-friendly**.
 - **JavaScript (Vanilla)** – interactivity, animations, theme toggle
 - **GitHub Pages** – static hosting
 
-No frameworks are used; everything is built from scratch to strengthen core web fundamentals.
+The pages use vanilla JavaScript. The interactive room loads a local build of [Three.js](https://threejs.org/) on demand.
 
 ---
 
@@ -55,6 +55,12 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 - Current and previous projects
 - Filter by platform and open project details
 - Includes tech stack and project descriptions
+- Open **Architecture** to step through or play a four-stage walkthrough. The explanations are maintained in `architecture.js`.
+
+### `explore.html` — Developer room and GitHub City
+- Drag the 3D room to rotate it, use the camera buttons, or follow any of the five object links. Devices without WebGL get a rendered preview and the same links.
+- Select a GitHub City building or use the repository menu to inspect a project and open its source. The skyline shows up to 12 recently pushed public repositories owned by David, excluding forks.
+- The city reads public GitHub data without a token. Commit totals cover each default branch and include collaborators. It caches results in the current tab for 30 minutes and checks for updates while the city is visible. The bundled snapshot in `data/github-city.json` remains available during outages or rate limits.
 
 ### `recruiter.html` — Recruiter view
 - Selected projects, technical skills, experience, and direct links to the résumé PDF and contact options
@@ -101,6 +107,16 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 - Choose a project title to read its case study or **Try demo** to explore a sample workflow. Demos use temporary sample data in the dialog and reset on close. They do not write to the project apps or send orders.
 - Pip, the animated pixel cat, opens the existing portfolio assistant. It answers from local portfolio content and saves chat history for the current tab.
 - Press the backtick key outside text fields or use the **>_** button in the footer for the portfolio terminal. Type **help** for commands. The up and down arrows recall commands, and Escape closes the terminal. Commands only navigate and display portfolio information.
+
+### Local search and AI
+
+Open **Match a job description** in the recruiter view to compare a posting with the résumé and projects. The matcher checks a curated vocabulary and ranks related passages separately. It does not grade a candidate or verify proficiency. The posting stays in the page and is never sent to a server.
+
+Pip and the matcher use a local copy of [Model2Vec potion-base-2M](https://huggingface.co/minishlab/potion-base-2M/tree/389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da). The vocabulary and vectors load on demand (about 2.3 MB). Each row in `vendor/potion.bin` contains one little-endian float32 scale followed by 64 signed 8-bit weights in token ID order. Keyword matching remains available if these assets fail to load.
+
+On supported devices, Pip can also use the browser’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) for conversational replies. This is opt-in and may require a large browser-managed model download. Generated answers can contain mistakes. Check the linked portfolio records for details. The local model and Three.js licenses are in `vendor/`.
+
+Run `node --test tests/local-ai.test.cjs` with Node.js 20 or later to check local retrieval, asset failures and optional model cleanup. No package installation is needed.
 
 ## Updating content
 

@@ -195,8 +195,16 @@ export function createRoom(host, actions) {
   for(const x of [-2.5,-1.5])box(x,1.03,-.55,.12,.12,.59,ink);
   for(const x of [.56,1.76])for(const z of [.50,1.28])box(x,.4,z,.11,.52,.11,wood);
   box(1.16,.71,.89,1.65,.14,1.15,honey);
-  for(let i=0;i<2;i++)box(.78,.82+i*.09,1.03,.52,.08,.38,palette[2+i]).rotation.y=.12*i;
-  plant(1.63,.78,.65,.53);
+  // Laptop on the low table opens the engineering lab.
+  building='lab';
+  box(1.14,.81,.96,1.12,.06,.68,trim);
+  box(1.14,.85,.93,.97,.03,.31,ink);
+  for(let i=0;i<3;i++)box(1.14,.87,.83+i*.09,.90,.012,.025,'!#c1b5fe');
+  box(1.14,.85,1.19,.28,.015,.14,ink);
+  box(1.14,1.18,.59,1.12,.75,.06,ink);
+  box(1.14,1.18,.626,1.02,.64,.02,'!#332269');
+  for(let i=0;i<7;i++)box(.86+i*.09,1.18,.65,.09,.065,.02,'!#8fffea').position.y+=Math.sin(i*1.4)*.15;
+  building=null;
   // Pip on a velvet floor cushion.
   building='pip';
   cylinder(-.95,.29,1.75,.55,.51,.24,'#ef948a',12);
@@ -221,7 +229,7 @@ export function createRoom(host, actions) {
     box(x+.22,y+.04,-2.76,.50,.023,.023,ink).rotation.z=-.11*Math.cos(i*Math.PI/7.5)*Math.sign(Math.sin(i*Math.PI/7.5));
   }
   const links = [
-    ['projects','Monitor',-2.16,2.22,-2.28],['city','Window',1.6,2.67,-2.86],
+    ['lab','Laptop',1.14,1.19,.7],['projects','Monitor',-2.16,2.22,-2.28],['city','Window',1.6,2.67,-2.86],
     ['journal','Photos',-3.74,3.09,.59],['resume','Books',-2.91,1.18,1.85],['pip','Pip',-.95,1.97,1.78]
   ].map(([key,label,x,y,z])=>{
     const button=document.createElement('button');

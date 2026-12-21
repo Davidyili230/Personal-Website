@@ -1,5 +1,6 @@
 (() => {
   const actions = {
+    lab: {title:'Engineering Lab',go:()=>location.href='lab.html'},
     projects: {title:'Projects',go:()=>location.href='projects.html'},
     city: {title:'GitHub City',go:()=>location.hash='city'},
     journal: {title:'Photo journal',go:()=>location.href='about.html#Journey'},

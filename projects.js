@@ -53,6 +53,7 @@ function showProject(project, tryFirst = false) {
       ${study ? `<h3>The problem</h3><p>${study.problem}</p>
         <h3>What I built</h3><p>${study.built}</p>
         <h3>The result</h3><p>${study.result}</p>` : `<p>${description}</p>`}
+      ${study ? `<p><a class="more" href="lab.html#journey/${showcase[title][0]}">Explore project journey ${icon('right')}</a></p>` : ''}
       ${title === 'Personal Website' ? `<a class="more" href="https://github.com/Davidyili230/Personal-Website" ${newTab}>Source code ${icon('github')}</a>` : ''}
     </section>
     <section class="architecture" hidden></section>

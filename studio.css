@@ -226,3 +226,11 @@ select {
   .hiring-grid section { padding-block: 12px }
   .hiring-grid section, .short-project { break-inside: avoid }
 }
+
+/* Serve a smaller skyline for handheld screens. */
+@media (max-width:740px) {
+  .skyline[data-scene="Sunrise"] { --scene: url('img/art/sunrise-mobile.webp') }
+  .skyline[data-scene="Day"] { --scene: url('img/art/day-mobile.webp') }
+  .skyline[data-scene="Sunset"] { --scene: url('img/art/sunset-mobile.webp') }
+  .skyline[data-scene="Night"] { --scene: url('img/art/night-mobile.webp') }
+}

@@ -55,6 +55,7 @@ function openTerminal() {
   }
   const commands = {
     help() { line('Available commands'); line(Object.keys(commands).join('  ·  ')); line('↑ ↓ history   ·   Esc close'); },
+    lab() { line('Open the Engineering Lab →', 'lab.html'); },
     async whoami() {
       const {profile} = await loadData('sidebar');
       line(profile.name);

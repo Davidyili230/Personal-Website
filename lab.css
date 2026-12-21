@@ -1,3 +1,10 @@
+@media(min-width:1131px){
+  #navigation {gap:clamp(17px,1.7vw,31px)}
+  .bar {display:flex;justify-content:space-between}
+}
+@media(min-width:901px) and (max-width:1130px){
+  .explore .room-places {grid-template-columns:repeat(3,1fr)}
+}
 /* Exploration */
 .enter-room {
   position:absolute; z-index:1; bottom:12%; right:max(var(--gutter), (100% - var(--width))/2);
@@ -8,7 +15,7 @@
 .enter-room svg:first-child {color:#c5acff}
 .enter-room svg:last-child {width:15px}
 .enter-room:hover {transform:translateY(-3px);background:#231941}
-@media (min-width:861px) and (max-width:1020px) {
+@media (min-width:861px) and (max-width:1130px) {
   .bar {display:flex;justify-content:space-between}
   #menu {display:inline-flex}
   #navigation {display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg);padding:16px var(--gutter);box-shadow:0 24px 32px #03031135}
@@ -44,7 +51,7 @@
 .hotspot span {position:absolute;pointer-events:none;opacity:0;bottom:120%;background:#211838;color:white;padding:6px 13px;border-radius:8px;white-space:nowrap;font-size:14px}
 .hotspot:is(:hover,:focus-visible) {background:#7752db;z-index:2}
 .hotspot:is(:hover,:focus-visible) span {opacity:1}
-.room-places {display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px}
+.room-places {display:grid;grid-template-columns:repeat(6,1fr);margin-top:18px}
 .room-places>* {background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;padding:15px 18px;font:14px var(--mono);color:var(--muted)}
 .room-places span {display:block;color:var(--text);font:600 18px var(--title);margin-top:5px}
 .room-places>*:hover {border-color:var(--accent)}
@@ -90,7 +97,6 @@
  .room-places {grid-template-columns:repeat(2,1fr);gap:9px}
  .room-places>* {padding:12px;font-size:12px}
  .room-places span {font-size:16px}
- .room-places>*:last-child {grid-column:span 2}
  .room-hint {font-size:12px;padding:6px 10px}
  .hotspot {width:29px;height:29px}
  .hotspot::after {font-size:19px}

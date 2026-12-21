@@ -58,9 +58,19 @@ The pages use vanilla JavaScript. The interactive room loads a local build of [T
 - Open **Architecture** to step through or play a four-stage walkthrough. The explanations are maintained in `architecture.js`.
 
 ### `explore.html` — Developer room and GitHub City
-- Drag the 3D room to rotate it, use the camera buttons, or follow any of the five object links. Devices without WebGL get a rendered preview and the same links.
+- Drag the 3D room to rotate it, use the camera buttons, or follow any of the six object links. Devices without WebGL get a rendered preview and the same links.
 - Select a GitHub City building or use the repository menu to inspect a project and open its source. The skyline shows up to 12 recently pushed public repositories owned by David, excluding forks.
 - The city reads public GitHub data without a token. Commit totals cover each default branch and include collaborators. It caches results in the current tab for 30 minutes and checks for updates while the city is visible. The bundled snapshot in `data/github-city.json` remains available during outages or rate limits.
+
+### `lab.html` — Engineering Lab
+
+Open the lab from the navigation, the laptop in the 3D room, or the terminal command `lab`. The five views support direct links.
+
+- **Sandbox** (`#sandbox`) runs an in-memory simulation inspired by Project Clean. Four scenarios demonstrate a normal request, an unavailable database, a late response and a temporary API failure. A stable report ID prevents duplicate writes. The durations are measured in the browser with simulated service delays.
+- **Mission Control** (`#mission`) shows local audit history, public GitHub Actions and Pages runs, releases and commits on the default branch. It checks the current host while the view is visible and keeps up to 20 results per tab. Browser checks depend on the visitor’s connection and do not measure global uptime.
+- **AI Evaluation** (`#eval`) compares a keyword baseline against Pip’s local semantic model on project records. The seven examples in `lab-core.mjs` are an illustrative check. Optional on-device answers require a compatible browser, and their quality is assessed manually.
+- **Code Review** (`#review`) links excerpts in `data/reviews.json` to exact Git revisions and source lines. The excerpts were highlighted with Highlight.js during preparation. Keep this file limited to trusted, escaped code excerpts and formatting.
+- **Project Journeys** (`#journey`) presents the five projects, screenshots from the local demos, links to portfolio commits, and proposed next steps. Project-specific links use the key from `showcase`, for example `#journey/clean`.
 
 ### `recruiter.html` — Recruiter view
 - Selected projects, technical skills, experience, and direct links to the résumé PDF and contact options
@@ -116,7 +126,19 @@ Pip and the matcher use a local copy of [Model2Vec potion-base-2M](https://huggi
 
 On supported devices, Pip can also use the browser’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) for conversational replies. This is opt-in and may require a large browser-managed model download. Generated answers can contain mistakes. Check the linked portfolio records for details. The local model and Three.js licenses are in `vendor/`.
 
-Run `node --test tests/local-ai.test.cjs` with Node.js 20 or later to check local retrieval, asset failures and optional model cleanup. No package installation is needed.
+Run `node --test` with Node.js 20 or later to check local retrieval, model failures, session cleanup and sandbox recovery. No package installation is needed.
+
+### Refreshing Mission Control
+
+The dashboard reads up to 20 measured local audits from `data/quality.json`. To append one, serve the preview on port 8000 as described above. In a separate terminal at the repository root, use Node.js 24 or later and run the following commands.
+
+```sh
+npm install --no-save --package-lock=false lighthouse@13.9.1 chrome-launcher@1.2.3 playwright@1.66.1 @axe-core/playwright@4.14.1
+npx playwright install chromium
+node scripts/measure-lab.mjs http://127.0.0.1:8000/
+```
+
+Only the audit script needs these dependencies. Set `CHROME_PATH` to use another local Chrome executable. Check the new entry before committing it. Local throughput and simulated mobile performance can vary between runs. The accessibility scan covers the initial homepage state and does not replace manual testing.
 
 ## Updating content
 

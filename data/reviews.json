@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Recovering from a failed fetch",
+    "before": {
+      "sha": "a371f1a30d98097d40d43927101ff3416d81af4a",
+      "file": "script.js",
+      "start": 898,
+      "lines": [
+        "<span class=\"hljs-title function_\">fetch</span>(<span class=\"hljs-string\">&quot;data/projects.json&quot;</span>)",
+        "  .<span class=\"hljs-title function_\">then</span>(<span class=\"hljs-function\">(<span class=\"hljs-params\">res</span>) =&gt;</span> {",
+        "    <span class=\"hljs-keyword\">if</span> (!res.<span class=\"hljs-property\">ok</span>) <span class=\"hljs-keyword\">throw</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Error</span>(<span class=\"hljs-string\">`Failed to load projects.json (<span class=\"hljs-subst\">${res.status}</span>)`</span>);",
+        "    <span class=\"hljs-keyword\">return</span> res.<span class=\"hljs-title function_\">json</span>();",
+        "  })"
+      ]
+    },
+    "after": {
+      "sha": "5582ab5af52982b3c18197e21cd85e9db0f6fa9d",
+      "file": "script.js",
+      "start": 75,
+      "lines": [
+        "<span class=\"hljs-keyword\">const</span> requests = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Map</span>();",
+        "<span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">loadData</span>(<span class=\"hljs-params\">name</span>) {",
+        "  <span class=\"hljs-keyword\">if</span> (!requests.<span class=\"hljs-title function_\">has</span>(name)) {",
+        "    requests.<span class=\"hljs-title function_\">set</span>(name, <span class=\"hljs-title function_\">fetch</span>(<span class=\"hljs-string\">&#x27;data/&#x27;</span> + name + <span class=\"hljs-string\">&#x27;.json&#x27;</span>).<span class=\"hljs-title function_\">then</span>(<span class=\"hljs-function\"><span class=\"hljs-params\">response</span> =&gt;</span> {",
+        "      <span class=\"hljs-keyword\">if</span> (!response.<span class=\"hljs-property\">ok</span>) <span class=\"hljs-keyword\">throw</span> <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Error</span>(response.<span class=\"hljs-property\">statusText</span>);",
+        "      <span class=\"hljs-keyword\">return</span> response.<span class=\"hljs-title function_\">json</span>();",
+        "    }).<span class=\"hljs-title function_\">catch</span>(<span class=\"hljs-function\"><span class=\"hljs-params\">error</span> =&gt;</span> {",
+        "      requests.<span class=\"hljs-title function_\">delete</span>(name);",
+        "      <span class=\"hljs-keyword\">throw</span> error;",
+        "    }));",
+        "  }",
+        "  <span class=\"hljs-keyword\">return</span> requests.<span class=\"hljs-title function_\">get</span>(name);",
+        "}"
+      ]
+    },
+    "notes": [
+      [
+        75,
+        "Share one request",
+        "A map holds the pending promise for each file. Multiple views can await the same network operation."
+      ],
+      [
+        78,
+        "Fetch on demand",
+        "A new request starts only on a cache miss. Successful data stays available for the rest of this page visit."
+      ],
+      [
+        82,
+        "Make retry work",
+        "Remove a rejected promise before rethrowing the error. Otherwise every retry would immediately receive the same rejection."
+      ]
+    ]
+  },
+  {
+    "title": "Choosing relevant evidence",
+    "before": {
+      "sha": "73622986e10f20050acf36da6d0ddb06d2ef3448",
+      "file": "chatbot.js",
+      "start": 606,
+      "lines": [
+        "    <span class=\"hljs-keyword\">if</span> (best &amp;&amp; bestScore &gt;= <span class=\"hljs-number\">3</span>) <span class=\"hljs-keyword\">return</span> best.<span class=\"hljs-title function_\">response</span>();",
+        "",
+        "    <span class=\"hljs-comment\">// 2) Fuzzy fallback — free-text search across all KB content.</span>",
+        "    <span class=\"hljs-keyword\">const</span> hit = <span class=\"hljs-title function_\">fuzzySearch</span>(input);",
+        "    <span class=\"hljs-keyword\">if</span> (hit) {",
+        "      <span class=\"hljs-keyword\">const</span> linkRow = hit.<span class=\"hljs-property\">link</span>",
+        "        ? <span class=\"hljs-string\">`\\n\\n<span class=\"hljs-subst\">${ext(<span class=\"hljs-string\">&quot;Open link&quot;</span>, hit.link)}</span> · <span class=\"hljs-subst\">${linkTo(<span class=\"hljs-string\">`More on <span class=\"hljs-subst\">${hit.label}</span>`</span>, hit.page)}</span>`</span>",
+        "        : <span class=\"hljs-string\">`\\n\\n<span class=\"hljs-subst\">${linkTo(<span class=\"hljs-string\">`More on <span class=\"hljs-subst\">${hit.label}</span>`</span>, hit.page)}</span>`</span>;",
+        "      <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">`<span class=\"hljs-subst\">${hit.prefix}</span>: <span class=\"hljs-subst\">${truncate(hit.text, <span class=\"hljs-number\">200</span>)}</span><span class=\"hljs-subst\">${linkRow}</span>`</span>;",
+        "    }"
+      ]
+    },
+    "after": {
+      "sha": "18c2735273687c0750ce041a51fcf67e4c7e2e78",
+      "file": "chatbot.js",
+      "start": 614,
+      "lines": [
+        "    <span class=\"hljs-keyword\">if</span> (best &amp;&amp; bestScore &gt;= <span class=\"hljs-number\">3</span>) <span class=\"hljs-keyword\">return</span> best.<span class=\"hljs-title function_\">response</span>();",
+        "",
+        "    <span class=\"hljs-comment\">// 2) Fuzzy fallback — free-text search across all KB content.</span>",
+        "    <span class=\"hljs-keyword\">const</span> hit = matched?.<span class=\"hljs-property\">similarity</span> &gt;= <span class=\"hljs-number\">.49</span> ? matched : <span class=\"hljs-title function_\">fuzzySearch</span>(input);",
+        "    <span class=\"hljs-keyword\">if</span> (hit) {",
+        "      <span class=\"hljs-keyword\">const</span> linkRow = hit.<span class=\"hljs-property\">link</span>",
+        "        ? <span class=\"hljs-string\">`\\n\\n<span class=\"hljs-subst\">${ext(<span class=\"hljs-string\">&quot;Open link&quot;</span>, hit.link)}</span> · <span class=\"hljs-subst\">${linkTo(<span class=\"hljs-string\">`More on <span class=\"hljs-subst\">${hit.label}</span>`</span>, hit.page)}</span>`</span>",
+        "        : <span class=\"hljs-string\">`\\n\\n<span class=\"hljs-subst\">${linkTo(<span class=\"hljs-string\">`More on <span class=\"hljs-subst\">${hit.label}</span>`</span>, hit.page)}</span>`</span>;",
+        "      <span class=\"hljs-keyword\">return</span> <span class=\"hljs-string\">`<span class=\"hljs-subst\">${hit.prefix}</span>: <span class=\"hljs-subst\">${truncate(hit.text, <span class=\"hljs-number\">200</span>)}</span><span class=\"hljs-subst\">${linkRow}</span>`</span>;",
+        "    }"
+      ]
+    },
+    "notes": [
+      [
+        614,
+        "Prioritize a known intent",
+        "A strong rule match wins first. That keeps common answers such as contact details predictable."
+      ],
+      [
+        617,
+        "Choose a search path",
+        "The local model must reach a similarity of 0.49. Below that threshold, a word-based search gets a chance. Similarity is not a probability."
+      ],
+      [
+        619,
+        "Keep the source visible",
+        "A project may link to a demo while a résumé bullet links back to the site. The response carries its source with it."
+      ]
+    ]
+  },
+  {
+    "title": "Rendering AI output safely",
+    "before": {
+      "sha": "73622986e10f20050acf36da6d0ddb06d2ef3448",
+      "file": "chatbot.js",
+      "start": 823,
+      "lines": [
+        "    <span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">renderMessage</span>(<span class=\"hljs-params\">text, type</span>) {",
+        "      <span class=\"hljs-keyword\">const</span> div = <span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-title function_\">createElement</span>(<span class=\"hljs-string\">&quot;div&quot;</span>);",
+        "      div.<span class=\"hljs-property\">className</span> = <span class=\"hljs-string\">`chat-message <span class=\"hljs-subst\">${type}</span>`</span>;",
+        "      <span class=\"hljs-keyword\">if</span> (type === <span class=\"hljs-string\">&quot;user&quot;</span>) {",
+        "        div.<span class=\"hljs-property\">textContent</span> = text;",
+        "      } <span class=\"hljs-keyword\">else</span> {",
+        "        div.<span class=\"hljs-property\">innerHTML</span> = <span class=\"hljs-title function_\">formatBotText</span>(text);",
+        "      }",
+        "      msgs.<span class=\"hljs-title function_\">appendChild</span>(div);",
+        "      msgs.<span class=\"hljs-property\">scrollTop</span> = msgs.<span class=\"hljs-property\">scrollHeight</span>;",
+        "    }"
+      ]
+    },
+    "after": {
+      "sha": "18c2735273687c0750ce041a51fcf67e4c7e2e78",
+      "file": "chatbot.js",
+      "start": 853,
+      "lines": [
+        "    <span class=\"hljs-keyword\">function</span> <span class=\"hljs-title function_\">renderMessage</span>(<span class=\"hljs-params\">text, type</span>) {",
+        "      <span class=\"hljs-keyword\">const</span> div = <span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-title function_\">createElement</span>(<span class=\"hljs-string\">&quot;div&quot;</span>);",
+        "      div.<span class=\"hljs-property\">className</span> = <span class=\"hljs-string\">`chat-message <span class=\"hljs-subst\">${type}</span>`</span>;",
+        "      <span class=\"hljs-keyword\">if</span> (type === <span class=\"hljs-string\">&quot;user&quot;</span> || type === <span class=\"hljs-string\">&quot;local&quot;</span>) {",
+        "        div.<span class=\"hljs-property\">textContent</span> = text;",
+        "      } <span class=\"hljs-keyword\">else</span> {",
+        "        div.<span class=\"hljs-property\">innerHTML</span> = <span class=\"hljs-title function_\">formatBotText</span>(text);",
+        "      }",
+        "      msgs.<span class=\"hljs-title function_\">appendChild</span>(div);",
+        "      msgs.<span class=\"hljs-property\">scrollTop</span> = msgs.<span class=\"hljs-property\">scrollHeight</span>;",
+        "    }"
+      ]
+    },
+    "notes": [
+      [
+        856,
+        "Classify the message",
+        "The new local message type identifies answers generated by the browser. It takes the same path as visitor input."
+      ],
+      [
+        857,
+        "Display literal characters",
+        "textContent displays a generated tag as text. The trade-off is that the model cannot add clickable formatting."
+      ],
+      [
+        859,
+        "Separate authored formatting",
+        "Only portfolio-authored messages should reach the formatter. Keep generated answers and visitor input on the text path."
+      ]
+    ]
+  }
+]

@@ -12,6 +12,19 @@
       if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
     } catch {}
   </script>
+  <script>
+    // Prioritize the handheld skyline before the deferred weather update.
+    if (matchMedia('(max-width:740px)').matches) {
+      const hour = Number(new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date()));
+      const scene = hour === 6 ? 'sunrise' : hour === 18 ? 'sunset' : hour > 6 && hour < 18 ? 'day' : 'night';
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.fetchPriority = 'high';
+      preload.href = 'img/art/' + scene + '-mobile.webp';
+      document.head.append(preload);
+    }
+  </script>
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="chatbot.css">
@@ -34,6 +47,7 @@
         <a href="index.html" aria-current="page">Home</a>
         <a href="projects.html">Projects</a>
         <a href="explore.html">Explore</a>
+        <a href="lab.html">Engineering Lab</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
         <a href="recruiter.html">For recruiters</a>

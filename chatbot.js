@@ -56,25 +56,12 @@
 
   let KB = DEFAULT_KB;
 
-  async function loadData() {
-    const sources = {
-      about: "data/about.json",
-      projects: "data/projects.json",
-      resume: "data/resume.json",
-      sidebar: "data/sidebar.json",
-    };
-    const out = {};
-    await Promise.all(
-      Object.entries(sources).map(async ([key, path]) => {
-        try {
-          const r = await fetch(path, { cache: "default" });
-          if (r.ok) out[key] = await r.json();
-        } catch {
-          /* ignore — fall back to defaults */
-        }
-      })
-    );
-    return out;
+  async function loadKnowledge() {
+    const data = {};
+    await Promise.all(["about", "projects", "resume", "sidebar"].map(async name => {
+      try { data[name] = await loadData(name); } catch { /* keep defaults */ }
+    }));
+    KB = mergeKB(data);
   }
 
   function mergeKB(data) {
@@ -96,10 +83,10 @@
       kb.whyDavid = a.sections.whyDavid.p.join("\n\n");
     }
     if (Array.isArray(a?.sections?.hobbies?.items)) {
-      kb.hobbies = a.sections.hobbies.items;
+      kb.hobbies = a.sections.hobbies.items.map(item => item.text || item).filter(item => typeof item === "string");
     }
     if (Array.isArray(a?.sections?.journey?.items)) {
-      kb.journey = a.sections.journey.items;
+      kb.journey = a.sections.journey.items.filter(item => item.text);
     }
 
     if (Array.isArray(p?.projects)) {
@@ -177,9 +164,9 @@
     return [
       // ---- Identity ----
       {
-        keywords: ["who is david", "who is yi", "who are you", "introduce yourself", "tell me about david", "tell me about yourself", "tell me about him", "yourself", "introduce david", "describe david", "describe yourself"],
+        keywords: ["about david", "who is david", "who is yi", "who are you", "introduce yourself", "tell me about david", "tell me about yourself", "tell me about him", "yourself", "introduce david", "describe david", "describe yourself"],
         response: () =>
-          `David (Yi Li) is a CS student at ${KB.education.school}, ${KB.education.grad.replace("Expected Graduation: ", "graduating ")}. Based in ${KB.location}.${more("his story", P.about)}`,
+          `David (Yi Li) is a full-stack developer based in ${KB.location}. He studied computer science at ${KB.education.school}.${more("his story", P.about)}`,
       },
       {
         keywords: ["summary", "professional summary", "overview", "elevator pitch", "profile"],
@@ -205,7 +192,7 @@
       {
         keywords: ["age", "old", "year in school", "what year"],
         response: () =>
-          `David is a senior at Hunter — ${KB.education.grad.replace("Expected Graduation: ", "graduating ")}.${more("Resume", P.resume)}`,
+          `David’s résumé lists ${KB.education.grad.toLowerCase()} at Hunter College.${more("Resume", P.resume)}`,
       },
 
       // ---- Education ----
@@ -651,14 +638,8 @@
     }
   }
 
-  const GREETING_DISMISSED_KEY = "davidChatGreetingDismissed";
-  const GREETING_DELAY_MS = 3500;
-
   function createWidget() {
-    // Kick off data load in the background; KB updates as soon as it resolves.
-    loadData().then((data) => {
-      KB = mergeKB(data);
-    });
+    let ready;
 
     const widget = document.createElement("div");
     widget.id = "chat-widget";
@@ -666,26 +647,14 @@
     const bubbleWrap = document.createElement("div");
     bubbleWrap.className = "chat-bubble-wrap";
 
-    const pulseRing = document.createElement("span");
-    pulseRing.className = "chat-pulse-ring";
-    pulseRing.setAttribute("aria-hidden", "true");
-
     const bubble = document.createElement("button");
     bubble.className = "chat-bubble-btn";
     bubble.setAttribute("aria-label", "Open chat assistant");
     bubble.setAttribute("aria-expanded", "false");
     bubble.setAttribute("aria-controls", "chat-window");
-    bubble.innerHTML = '<img src="img/chatbot/chatbot-avatar.png" alt="">';
-
-    bubbleWrap.appendChild(pulseRing);
+    const chatIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a9 9 0 1 1 4 2L3 21z"/><path d="M8 12h1m2.5 0h1m2.5 0h1" stroke-linecap="round"/></svg>';
+    bubble.innerHTML = chatIcon;
     bubbleWrap.appendChild(bubble);
-
-    const greeting = document.createElement("div");
-    greeting.className = "chat-greeting-bubble";
-    greeting.innerHTML = `
-      Hi! 👋 Got a question about David? Click to chat.
-      <button class="chat-greeting-close" aria-label="Dismiss">✕</button>
-    `;
 
     const chatWin = document.createElement("div");
     chatWin.className = "chat-window";
@@ -697,10 +666,10 @@
     header.className = "chat-header";
     header.innerHTML = `
       <div class="chat-header-info">
-        <img src="img/chatbot/chatbot-avatar.png" class="chat-avatar" alt="David Li">
+        <img src="img/optimized/chatbot-avatar.webp" class="chat-avatar" alt="David Li">
         <div>
-          <div style="font-size:14px;font-weight:bold">David's Assistant</div>
-          <div style="font-size:11px;opacity:0.75;font-weight:normal">Ask me anything about David</div>
+          <strong>David’s assistant</strong>
+          <div class="chat-subtitle">Search David’s portfolio</div>
         </div>
       </div>
       <button class="chat-close-btn" aria-label="Close chat">✕</button>
@@ -732,7 +701,7 @@
     const sendBtn = document.createElement("button");
     sendBtn.className = "chat-send-btn";
     sendBtn.setAttribute("aria-label", "Send message");
-    sendBtn.innerHTML = "&#10148;";
+    sendBtn.innerHTML = icon("up");
     inputArea.appendChild(input);
     inputArea.appendChild(sendBtn);
 
@@ -740,10 +709,20 @@
     chatWin.appendChild(msgs);
     chatWin.appendChild(quickReplies);
     chatWin.appendChild(inputArea);
+    chatWin.hidden = true;
     widget.appendChild(chatWin);
     widget.appendChild(bubbleWrap);
-    widget.appendChild(greeting);
+
     document.body.appendChild(widget);
+
+    // Below desktop widths, leave the reading area free of floating controls.
+    const compact = matchMedia("(max-width: 1100px)");
+    function placeLauncher() {
+      if (compact.matches) document.querySelector(".tools").prepend(bubbleWrap);
+      else widget.appendChild(bubbleWrap);
+    }
+    compact.addEventListener("change", placeLauncher);
+    placeLauncher();
 
     let history = loadHistory();
     let isResponding = false;
@@ -751,64 +730,44 @@
 
     if (history.length === 0) {
       const greetingMsg =
-        "Hi! 👋 I'm David's assistant. Ask me anything — projects, skills, education, experience, hobbies, stories, or how to reach him!";
+        "Hi! What would you like to know about David? Ask about a project, his skills, or life outside of coding.";
       history.push({ text: greetingMsg, type: "bot" });
       saveHistory(history);
     }
     history.forEach((m) => renderMessage(m.text, m.type));
 
-    function hideGreeting() {
-      greeting.classList.remove("show");
-    }
-
-    function dismissGreetingForever() {
-      hideGreeting();
-      sessionStorage.setItem(GREETING_DISMISSED_KEY, "1");
-    }
-
-    if (history.length <= 1 && !sessionStorage.getItem(GREETING_DISMISSED_KEY)) {
-      setTimeout(() => {
-        if (!chatWin.classList.contains("open")) greeting.classList.add("show");
-      }, GREETING_DELAY_MS);
-    }
-
-    greeting.addEventListener("click", () => {
-      dismissGreetingForever();
-      setOpen(true);
-    });
-
-    greeting.querySelector(".chat-greeting-close").addEventListener("click", (e) => {
-      e.stopPropagation();
-      dismissGreetingForever();
-    });
-
-    function setOpen(open) {
-      chatWin.classList.toggle("open", open);
-      bubbleWrap.classList.toggle("chat-open", open);
-      bubble.innerHTML = open
-        ? "✕"
-        : '<img src="img/chatbot/chatbot-avatar.png" alt="">';
+    function setOpen(open, restoreFocus = true) {
+      chatWin.hidden = !open;
+      bubble.innerHTML = open ? icon("close") : chatIcon;
       bubble.setAttribute("aria-label", open ? "Close chat assistant" : "Open chat assistant");
-      bubble.setAttribute("aria-expanded", open ? "true" : "false");
+      bubble.setAttribute("aria-expanded", String(open));
       if (open) {
-        hideGreeting();
-        setTimeout(() => input.focus(), 200);
+        ready ||= loadKnowledge();
+        msgs.scrollTop = msgs.scrollHeight;
+        input.focus();
+        setMenu(false);
+      } else if (restoreFocus) {
+        bubble.focus();
       }
     }
 
     bubble.addEventListener("click", () => {
-      setOpen(!chatWin.classList.contains("open"));
+      setOpen(chatWin.hidden);
     });
 
     header.querySelector(".chat-close-btn").addEventListener("click", () => {
       setOpen(false);
-      bubble.focus();
+    });
+
+    document.addEventListener("click", event => {
+      if (!chatWin.hidden && !event.composedPath().includes(bubble) && !chatWin.contains(event.target)) {
+        setOpen(false, false);
+      }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && chatWin.classList.contains("open")) {
+      if (e.key === "Escape" && !chatWin.hidden) {
         setOpen(false);
-        bubble.focus();
       }
     });
 
@@ -861,21 +820,20 @@
       const trimmed = text.slice(0, MAX_INPUT_LEN);
       addMessage(trimmed, "user");
       isResponding = true;
-      input.disabled = true;
+      input.readOnly = true;
       sendBtn.disabled = true;
       showTyping();
-      const delay = 600 + Math.random() * 400;
-      setTimeout(() => {
+      Promise.all([ready, new Promise(resolve => setTimeout(resolve, 300))]).then(() => {
         if (typingEl) {
           typingEl.remove();
           typingEl = null;
         }
         addMessage(getResponse(trimmed), "bot");
         isResponding = false;
-        input.disabled = false;
+        input.readOnly = false;
         sendBtn.disabled = false;
-        input.focus();
-      }, delay);
+        if (!chatWin.hidden && widget.contains(document.activeElement)) input.focus();
+      });
     }
   }
 

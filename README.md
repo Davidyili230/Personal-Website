@@ -7,6 +7,10 @@ This is my personal website and portfolio, built to showcase who I am, what I’
 
 ---
 
+## Local preview
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8000/). The browser fetches content from `data/`, so opening the HTML files directly from disk will leave some sections empty. No build step is required.
+
 ## 📌 Purpose
 
 The goal of this website is to:
@@ -34,9 +38,9 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 ## 📄 Pages Overview
 
 ### `index.html` — Home / Portfolio
-- Overview of the site
+- Day and night illustrations of Brooklyn with a New York clock
 - Navigation to all major sections
-- Brief introduction and purpose
+- Featured projects and a short introduction
 
 ### `about.html` — About Me
 - Fun facts and hobbies
@@ -49,7 +53,7 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 
 ### `projects.html` — Projects
 - Current and previous projects
-- Displayed using card containers
+- Filter by platform and open project details
 - Includes tech stack and project descriptions
 
 ### `contact.html` — Contact
@@ -60,10 +64,7 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 
 ## ⚡ Performance & SEO
 
-This website is optimized based on **Google PageSpeed Insights** and SEO best practices:
-
-- 100/100 SEO score (desktop)
-- Fast load times (very low FCP/LCP)
+- Local variable fonts and optimized WebP images
 - Semantic headings (`h1`–`h3`)
 - Unique `<title>` and `<meta description>` for every page
 - Canonical URLs for GitHub Pages
@@ -85,10 +86,18 @@ This website is optimized based on **Google PageSpeed Insights** and SEO best pr
 ## 🌙 Features
 
 - Dark mode toggle (saved via `localStorage`)
-- Smooth scrolling and reveal animations
+- Reduced-motion support and keyboard-accessible dialogs
 - Responsive layout for desktop and mobile
-- Sidebar with quick contact links
-- Scroll-to-top button
+- Social links, a contact form with retry support, and a portfolio assistant with per-tab history
+- Back-to-top links
+
+## Updating content
+
+Edit the JSON files in `data/` for projects, photos, journal entries, and social links. The first three entries of `showcase` in `script.js` select the featured projects by title and supply their covers and short captions. The project details use the original JSON descriptions.
+
+The résumé workflow regenerates `data/resume.json` from `resume.tex`. The downloadable PDF in `downloads/` is maintained separately.
+
+For journal photos, store a WebP copy in `img/optimized/` with the lowercase basename of the original. The original photo path is the fallback. The skyline and project covers in `img/art/` are AI-generated illustrations. Font licenses are in `fonts/`.
 
 ---
 

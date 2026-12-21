@@ -1,188 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" class="dark">
 <head>
-    <script>
-        // Prevent flash of light theme
-        // Dark is the default theme, so only an explicit 'light' choice opts out.
-        try {
-            if (localStorage.getItem('theme') !== 'light') {
-                document.documentElement.classList.add('dark-mode');
-                document.body.classList.add('dark-mode');
-            }
-        } catch (e) { }
-    </script>
-
-    <title>Resume — Yi Li (David Li) | C++, Data Structures, Web Dev</title>
-    <link rel="icon" href="img/profile/profile.jpg" alt="Yi Li's Profile Picture">
-
-    <!-- Support special char, makes webpage scale on diff device -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Download Yi Li (David Li) resume PDF and review education (Hunter College, expected June 2026), technical skills (C++, data structures, HTML/CSS/JS), projects, and experience." />
-    <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/resume.html" />
-
-    <!-- Linking CSS files -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="reset.css" type="text/css">
-    <link rel="stylesheet" href="style.css" type="text/css">
-    <link rel="stylesheet" href="chatbot.css" type="text/css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé | David Li</title>
+  <meta name="description" content="Read David Li’s résumé, explore his skills and experience, or download the PDF.">
+  <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/resume.html">
+  <link rel="icon" href="img/art/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+    } catch {}
+  </script>
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script defer src="script.js"></script>
+  <script defer src="chatbot.js"></script>
 </head>
-
-<body>
-    <!-- Nav bar for linking pages -->
-    <header class="main-header">
-        <nav class="nav-links" role="navigation" aria-label="Main Navigation">
-            <a href="index.html" aria-current="page">Yi 'David' Li</a>
-            <a href="about.html">About</a>
-            <a href="resume.html">Resume</a>
-            <a href="projects.html">Projects</a>
-            <a href="contact.html">Contact</a>            
-            <div class="toggle-switch">
-                <input type="checkbox" id="darkModeToggle">
-                <div class="slider">
-                    <span class="icon sun">☀️</span>
-                    <span class="icon moon">🌙</span>
-                </div>
-                <span class="tooltip">Toggle Dark Mode</span>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main page content -->
-    <div class="page-container">
-        <!-- Left Sidebar -->
-        <aside class="sidebar" id="sidebar"></aside>
-
-        <!-- Middle Bar -->
-        <div class="middle-bar">
-            <div class="icon-container">
-                <button onclick="scrollToSection('Summary')">
-                    <img src="img/icons/user.png" alt="Professional Summary">
-                    <span class="icon-label">Summary</span>
-                </button>
-            </div>
-
-            <div class="icon-container">
-                <button onclick="scrollToSection('Education')">
-                    <img src="img/icons/education.png" alt="Education">
-                    <span class="icon-label">Education</span>
-                </button>
-            </div>
-
-            <div class="icon-container">
-                <button onclick="scrollToSection('Certifications')">
-                    <img src="img/icons/certifications.png" alt="Certifications">
-                    <span class="icon-label">Certifications</span>
-                </button>
-            </div>
-
-            <div class="icon-container">
-                <button onclick="scrollToSection('Technical-Skills')">
-                    <img src="img/icons/technical-skills.png" alt="Technical Skills">
-                    <span class="icon-label">Technical Skills</span>
-                </button>
-            </div>
-
-            <div class="icon-container">
-                <button onclick="scrollToSection('Projects')">
-                    <img src="img/icons/project.png" alt="Projects">
-                    <span class="icon-label">Projects</span>
-                </button>
-            </div>
-            
-            <div class="icon-container">
-                <button onclick="scrollToSection('Experience')">
-                    <img src="img/icons/experience.png" alt="Experience">
-                    <span class="icon-label">Experience</span>
-                </button>
-            </div>
-
-        </div>
-
-        <!-- Right Main Contents -->
-        <main class="main">
-            <!-- Name and location -->
-            <h1 class="reveal delay" id="resumeNameLine">YI LI (DAVID)</h1>
-            <p class="text-align-center reveal delay" id="resumeLocation">Brooklyn, NY 11219</p>
-
-            <!-- Contact information (download link goes here too) -->
-            <div class="main-contact reveal delay" id="resumeContacts">
-                <!-- JS will render contact items here -->
-            </div>
-
-            <!-- Professional Summary -->
-            <div class="main-resume-category reveal delay" id="Summary">
-                <h2>Professional Summary</h2>
-                <hr class="styled-line">
-                <p class="summary-text" id="resumeSummary"></p>
-            </div>
-
-            <!-- Education -->
-            <div class="main-resume-category reveal delay" id="Education">
-                <h2>Education</h2>
-                <hr class="styled-line">
-                <div class="grid-container">
-                    <div class="left-text">
-                        <h2 id="eduSchool">Hunter College</h2>
-                    </div>
-                    <div class="right-text">
-                        <h2 id="eduGrad">Expected Graduation: June 2026</h2>
-                    </div>
-                </div>
-                <div class="grid-container">
-                    <div class="left-text">
-                        <h3 id="eduDegree">Bachelor of Computer Science</h3>
-                    </div>
-                    <div class="right-text">
-                        <h3 id="eduCity">Manhattan, NY</h3>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Certifications -->
-            <div class="main-resume-category reveal delay" id="Certifications">
-                <h2>Certifications</h2>
-                <hr class="styled-line">
-                <div id="certificationsContainer"></div>
-            </div>
-
-            <!-- Technical Skills -->
-            <div class="main-resume-category reveal delay" id="Technical-Skills">
-                <h2>Technical Skills</h2>
-                <hr class="styled-line">
-                <ul class="skills-listing-ul" id="skillsList"></ul>
-            </div>
-
-            <!-- Projects -->
-            <div class="main-resume-category reveal delay" id="Projects">
-                <h2>Projects</h2>
-                <hr class="styled-line">
-                <div id="projectsContainer"></div>
-            </div>
-
-            <!-- Experience -->
-            <div class="main-resume-category reveal delay" id="Experience">
-                <h2>Experience</h2>
-                <hr class="styled-line">
-                <div id="experienceContainer"></div>
-            </div>
-
-            <!-- Leadership / Extracurricular -->
-            <div class="main-resume-category reveal delay" id="Extracurricular">
-                <h2>Leadership / Extracurricular</h2>
-                <hr class="styled-line">
-                <div id="leadershipContainer"></div>
-              </div>              
-
-            <button id="backToTopBtn">⬆<span class="tooltip">Scroll to Top</span></button>
-        </main>
+<body id="top">
+  <a class="skip" href="#mainContent">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="David Li, home"><img src="img/art/mark.svg" width="34" height="34" alt="">David Li</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
+        <a class="button secondary contact-link" href="contact.html">Contact <span data-icon="external"></span></a>
+        <button class="icon-button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span data-icon="menu"></span></button>
+      </div>
     </div>
-
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-    <script src="chatbot.js"></script>
+  </header>
+  <main id="mainContent">
+  <div class="wrap page">
+    <div class="page-heading">
+      <h1>Resume<span>.</span></h1>
+      <a id="pdf" class="button" href="downloads/Yi_Li__David__Resume.pdf" download><span data-icon="download"></span> Download PDF</a>
+    </div>
+    <div id="resume"></div>
+  </div>
+  </main>
+  <footer class="wrap">
+    <span id="copyright">© 2026 David Li</span>
+    <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
+    <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
+  </footer>
 </body>
-
 </html>

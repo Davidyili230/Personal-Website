@@ -1,78 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-
-  <!-- SEO -->
-  <title>Projects — Yi Li (David Li) | C++ & Web Projects (Cards, Links, Results)</title>
-  <meta name="description" content="A curated list of Yi Li (David Li) current and past projects in C++ and web development, displayed as clickable cards with links—built to highlight outcomes, tools, and growth." />
-  <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/projects.html" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <script>
-        // Prevent flash of light theme — body doesn't exist yet here, so only set on <html>.
-        // Dark is the default theme, so only an explicit 'light' choice opts out.
-        try {
-            if (localStorage.getItem('theme') !== 'light') {
-                document.documentElement.classList.add('dark-mode');
-            }
-        } catch (e) { }
-    </script>
-
-    <!--Tab icon-->
-    <link rel="icon" href="img/profile/profile.jpg">
-
-    <!--Linking CSS files-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="style.css" type="text/css">
-    <link rel="stylesheet" href="chatbot.css" type="text/css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | David Li</title>
+  <meta name="description" content="Explore David Li’s web and mobile projects, from pet care software to an iOS recipe finder.">
+  <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/projects.html">
+  <link rel="icon" href="img/art/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+    } catch {}
+  </script>
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script defer src="script.js"></script>
+  <script defer src="chatbot.js"></script>
 </head>
-
-<body>
-  <!--Nav bar for linking pages-->
-  <header class="main-header">
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html">Yi 'David' Li</a>
-      <a href="about.html">About</a>
-      <a href="resume.html">Resume</a>
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="contact.html">Contact</a>
-      <div class="toggle-switch">
-        <input type="checkbox" id="darkModeToggle" aria-label="Toggle dark mode" />
-        <div class="slider">
-          <span class="icon sun">☀️</span>
-          <span class="icon moon">🌙</span>
-        </div>
-        <span class="tooltip">Toggle Dark Mode</span>
+<body id="top">
+  <a class="skip" href="#mainContent">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="David Li, home"><img src="img/art/mark.svg" width="34" height="34" alt="">David Li</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
+        <a class="button secondary contact-link" href="contact.html">Contact <span data-icon="external"></span></a>
+        <button class="icon-button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span data-icon="menu"></span></button>
       </div>
-    </nav>
+    </div>
   </header>
-
-  <!-- Main page content -->
-  <div class="page-container">
-    <!-- Left Sidebar -->
-    <aside class="sidebar" id="sidebar"></aside>
-
-    <!-- Middle Content -->
-    <main id="mainContent" class="main">
-      <section class="reveal">
-        <h1 class="page-title">Projects</h1>
-        <p class="page-subtitle">
-          Things I’ve built — from iOS apps to full-stack web apps.
-        </p>
-        <p class="last-updated" id="lastUpdated"></p>
-      </section>
-
-      <section class="reveal delay" aria-label="Projects list">
-        <div id="projectsGrid" class="projects-grid" role="list"></div>
-        <p id="projectsError" class="helper-text" aria-live="polite"></p>
-      </section>
-    </main>
-  </div>
-
-  <script src="script.js"></script>
-  <script src="chatbot.js"></script>
+  <main id="mainContent">
+  <section class="wrap page">
+    <div class="page-heading"><div><h1>Projects<span>.</span></h1>
+      <p>Web apps, iOS experiments, and the site you’re on.</p></div>
+      <div id="filters" role="group" aria-label="Filter projects by platform"></div>
+    </div>
+    <div class="grid" id="projectsGrid" aria-live="polite"></div>
+    <p id="updated" class="meta"></p>
+  </section>
+  </main>
+  <footer class="wrap">
+    <span id="copyright">© 2026 David Li</span>
+    <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
+    <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
+  </footer>
 </body>
 </html>

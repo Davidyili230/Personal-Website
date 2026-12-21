@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recruiter view | David Li</title>
+  <meta name="description" content="Review David Li’s engineering projects, skills, education, experience, and résumé in one place.">
+  <link rel="canonical" href="https://davidyili230.github.io/Personal-Website/recruiter.html">
+  <link rel="icon" href="img/art/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+    } catch {}
+  </script>
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="projects.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="chatbot.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#mainContent">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="David Li, home"><img src="img/art/mark.svg" width="34" height="34" alt="">David Li</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="recruiter.html" aria-current="page">For recruiters</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
+        <a class="button secondary contact-link" href="contact.html">Contact <span data-icon="external"></span></a>
+        <button class="icon-button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="mainContent" class="wrap hiring">
+    <div class="hiring-intro">
+      <div>
+        <p class="eyebrow">Recruiter view</p>
+        <h1>David Li<span>.</span></h1>
+        <p>Full-stack developer in Brooklyn, NY · Web &amp; iOS</p>
+      </div>
+      <div class="actions">
+        <a class="button" id="pdf" href="downloads/Yi_Li__David__Resume.pdf" download><span data-icon="download"></span> Download PDF</a>
+        <a class="button secondary" href="contact.html">Contact David <span data-icon="external"></span></a>
+      </div>
+    </div>
+    <div class="hiring-grid">
+      <div>
+        <section><div class="section-title"><h2>Selected work</h2><a href="projects.html" class="more">All projects <span data-icon="right"></span></a></div>
+          <div id="shortlist"></div>
+        </section>
+        <section><h2>Experience &amp; leadership</h2><div id="roles"></div></section>
+      </div>
+      <div id="qualifications"></div>
+    </div>
+    <a href="index.html" class="more">Back to portfolio <span data-icon="right"></span></a>
+  </main>
+  <footer class="wrap">
+    <div class="signature"><span id="copyright">© 2026 David Li</span>
+      <button class="terminal-trigger" aria-label="Open portfolio terminal" aria-keyshortcuts="`" title="Portfolio terminal (backtick)">&gt;_</button>
+    </div>
+    <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
+    <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
+  </footer>
+</body>
+</html>

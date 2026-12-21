@@ -162,6 +162,14 @@
   // Ordered specific → general; greeting last.
   function buildIntents() {
     return [
+      {
+        keywords: ["recruiter", "hiring", "hire david", "recruiter view"],
+        response: () => linkTo("Review David’s work, skills, and experience", "recruiter.html"),
+      },
+      {
+        keywords: ["demo", "demos", "project demo", "case studies", "case study"],
+        response: () => "Choose Try demo on a project card to test a sample workflow. Click the project title for its case study." + more("Projects", P.projects),
+      },
       // ---- Identity ----
       {
         keywords: ["about david", "who is david", "who is yi", "who are you", "introduce yourself", "tell me about david", "tell me about yourself", "tell me about him", "yourself", "introduce david", "describe david", "describe yourself"],
@@ -652,7 +660,25 @@
     bubble.setAttribute("aria-label", "Open chat assistant");
     bubble.setAttribute("aria-expanded", "false");
     bubble.setAttribute("aria-controls", "chat-window");
-    const chatIcon = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a9 9 0 1 1 4 2L3 21z"/><path d="M8 12h1m2.5 0h1m2.5 0h1" stroke-linecap="round"/></svg>';
+    // Pip is drawn on a 32-pixel grid. Animate individual parts to keep edges crisp.
+    const chatIcon = `<svg class="pip" aria-hidden="true" shape-rendering="crispEdges" viewBox="0 0 32 32">
+      <g class="pip-tail">
+        <path fill="#241c46" d="M23 27h4v-4h2v-7h-3v-2h-3v6h2v3h-2z"/>
+        <path fill="#ab8bec" d="M24 26h2v-4h2v-5h-3v-2h-1v4h2v4h-2z"/>
+        <path fill="#ffdfb6" d="M24 15h2v2h2v2h-4z"/>
+      </g>
+      <path fill="#211938" d="M5 28v-7h2v-2H5v-2H3V9h2V3h5v2h2v2h6V5h2V3h5v6h2v8h-2v2h-2v2h2v7h-2v2H6v-2z"/>
+      <path fill="#b69aff" d="M5 16v-6h2V5h2v2h2v2h8V7h2V5h2v5h2v6h-2v2h-2v2H9v-2H7v-2z"/>
+      <path fill="#ffe1ee" d="M7 10V7h2v3zm14 0V7h2v3z"/>
+      <path fill="#ece4ff" d="M9 11h12v1h2v5h-3v2H10v-2H7v-5h2z"/>
+      <g class="pip-eyes" fill="#2b1d49"><path d="M10 12h2v4h-2zm8 0h2v4h-2z"/></g>
+      <path fill="#fd97b5" d="M8 16h3v1H8zm11 0h3v1h-3z"/>
+      <path fill="#33234e" d="M14 15h2v1h-2zm-1 1h1v1h-1zm3 0h1v1h-1z"/>
+      <path fill="#8360e7" d="M8 21h14v2h1v4H7v-4h1z"/>
+      <path fill="#75f2d4" d="M9 20h12v2H9zm9 2h3v4h-3z"/>
+      <path fill="#e6daff" d="M8 26h4v2H8zm10 0h4v2h-4z"/>
+    </svg>`;
+    bubble.title = "Ask Pip about David";
     bubble.innerHTML = chatIcon;
     bubbleWrap.appendChild(bubble);
 
@@ -666,9 +692,9 @@
     header.className = "chat-header";
     header.innerHTML = `
       <div class="chat-header-info">
-        <img src="img/optimized/chatbot-avatar.webp" class="chat-avatar" alt="David Li">
+        ${chatIcon}
         <div>
-          <strong>David’s assistant</strong>
+          <strong>Pip · David’s assistant</strong>
           <div class="chat-subtitle">Search David’s portfolio</div>
         </div>
       </div>
@@ -730,7 +756,7 @@
 
     if (history.length === 0) {
       const greetingMsg =
-        "Hi! What would you like to know about David? Ask about a project, his skills, or life outside of coding.";
+        "Hi, I’m Pip! I can help you find David’s projects, skills, or stories. Try asking me about a project demo.";
       history.push({ text: greetingMsg, type: "bot" });
       saveHistory(history);
     }
@@ -739,6 +765,7 @@
     function setOpen(open, restoreFocus = true) {
       chatWin.hidden = !open;
       bubble.innerHTML = open ? icon("close") : chatIcon;
+      bubble.title = open ? "Close chat" : "Ask Pip about David";
       bubble.setAttribute("aria-label", open ? "Close chat assistant" : "Open chat assistant");
       bubble.setAttribute("aria-expanded", String(open));
       if (open) {
@@ -750,6 +777,15 @@
         bubble.focus();
       }
     }
+
+    const avatar = header.querySelector(".pip");
+    header.addEventListener("pointermove", event => {
+      const box = avatar.getBoundingClientRect();
+      const dx = event.clientX - box.left - box.width / 2;
+      avatar.querySelector(".pip-eyes").style.translate = Math.abs(dx) < 10 ? "0" : (dx > 0 ? "1px" : "-1px");
+    });
+    header.addEventListener("pointerleave", () => avatar.querySelector(".pip-eyes").style.translate = "");
+    input.addEventListener("input", () => avatar.classList.toggle("listening", Boolean(input.value)));
 
     bubble.addEventListener("click", () => {
       setOpen(chatWin.hidden);
@@ -822,12 +858,17 @@
       isResponding = true;
       input.readOnly = true;
       sendBtn.disabled = true;
+      avatar.classList.remove("listening");
+      avatar.classList.add("thinking");
       showTyping();
       Promise.all([ready, new Promise(resolve => setTimeout(resolve, 300))]).then(() => {
         if (typingEl) {
           typingEl.remove();
           typingEl = null;
         }
+        avatar.classList.remove("thinking");
+        avatar.classList.add("answered");
+        setTimeout(() => avatar.classList.remove("answered"), 650);
         addMessage(getResponse(trimmed), "bot");
         isResponding = false;
         input.readOnly = false;

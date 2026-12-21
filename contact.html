@@ -15,7 +15,9 @@
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="studio.css">
   <script defer src="script.js"></script>
+  <script defer src="studio.js"></script>
   <script defer src="chatbot.js"></script>
 </head>
 <body id="top">
@@ -28,6 +30,7 @@
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
+        <a href="recruiter.html">For recruiters</a>
       </nav>
       <div class="tools">
         <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
@@ -65,7 +68,9 @@
   </div>
   </main>
   <footer class="wrap">
-    <span id="copyright">© 2026 David Li</span>
+    <div class="signature"><span id="copyright">© 2026 David Li</span>
+      <button class="terminal-trigger" aria-label="Open portfolio terminal" aria-keyshortcuts="`" title="Portfolio terminal (backtick)">&gt;_</button>
+    </div>
     <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
     <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
   </footer>

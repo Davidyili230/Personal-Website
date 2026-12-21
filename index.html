@@ -15,7 +15,11 @@
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="projects.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="skyline.js"></script>
   <script defer src="chatbot.js"></script>
 </head>
 <body id="top">
@@ -28,6 +32,7 @@
         <a href="projects.html">Projects</a>
         <a href="about.html">About</a>
         <a href="resume.html">Resume</a>
+        <a href="recruiter.html">For recruiters</a>
       </nav>
       <div class="tools">
         <button class="icon-button" id="theme" aria-label="Switch to light mode"></button>
@@ -38,9 +43,28 @@
   </header>
   <main id="mainContent">
   <section class="hero" aria-labelledby="intro">
-    <div class="skyline" aria-hidden="true"><div class="stars"></div></div>
+    <div class="skyline" aria-hidden="true"><div class="sky-art"></div><canvas></canvas><div class="stars"></div></div>
     <div class="wrap">
-      <div class="location"><span data-icon="pin"></span>Brooklyn, NY <span class="separator"></span><time id="ny-time"></time></div>
+      <div class="location"><span data-icon="pin"></span>Brooklyn, NY <span class="separator"></span><time id="ny-time"></time>
+        <span class="separator"></span>
+        <button id="sky-toggle" aria-expanded="false" aria-controls="weather-panel" title="Brooklyn weather and skyline options">
+          <svg id="sky-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></svg><span id="conditions">Skyline</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+      <div class="weather-panel" id="weather-panel" hidden>
+        <div class="row"><strong>Brooklyn skyline</strong><button id="sky-close" class="icon-button" aria-label="Close skyline controls"><span data-icon="close"></span></button></div>
+        <div class="weather-info" role="status">Checking conditions…</div>
+        <div class="sky-options">
+          <label>Time of day<select id="phase">
+            <option value="">New York time</option><option>Sunrise</option><option>Day</option><option>Sunset</option><option>Night</option>
+          </select></label>
+          <label>Weather<select id="weather">
+            <option value="">Live weather</option><option>Clear</option><option>Clouds</option><option>Fog</option><option>Rain</option><option>Snow</option>
+          </select></label>
+        </div>
+        <div class="sky-buttons"><button id="motion"></button><button id="auto-sky">Reset to live</button></div>
+        <small>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
+      </div>
       <h1 id="intro">Hi, I’m <span>David Li.</span></h1>
       <p>I build web and iOS apps as a full-stack developer and study computer science at Hunter College.</p>
       <div class="actions">
@@ -66,7 +90,9 @@
   </section>
   </main>
   <footer class="wrap">
-    <span id="copyright">© 2026 David Li</span>
+    <div class="signature"><span id="copyright">© 2026 David Li</span>
+      <button class="terminal-trigger" aria-label="Open portfolio terminal" aria-keyshortcuts="`" title="Portfolio terminal (backtick)">&gt;_</button>
+    </div>
     <div class="socials" data-socials="github linkedin email instagram facebook twitter"></div>
     <a class="more" href="#top">Back to top <span data-icon="up"></span></a>
   </footer>

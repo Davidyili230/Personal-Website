@@ -38,7 +38,7 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 ## 📄 Pages Overview
 
 ### `index.html` — Home / Portfolio
-- Day and night illustrations of Brooklyn with a New York clock
+- A Brooklyn skyline that follows New York time and weather
 - Navigation to all major sections
 - Featured projects and a short introduction
 
@@ -55,6 +55,9 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 - Current and previous projects
 - Filter by platform and open project details
 - Includes tech stack and project descriptions
+
+### `recruiter.html` — Recruiter view
+- Selected projects, technical skills, experience, and direct links to the résumé PDF and contact options
 
 ### `contact.html` — Contact
 - Contact form to send a message
@@ -91,9 +94,17 @@ No frameworks are used; everything is built from scratch to strengthen core web 
 - Social links, a contact form with retry support, and a portfolio assistant with per-tab history
 - Back-to-top links
 
+### Exploring the portfolio
+
+- Open the temperature beside the Brooklyn clock to preview sunrise, day, sunset, or night. Choose a weather effect, pause motion, or reset to live conditions. Appearance settings are separate from the skyline.
+- The homepage requests current conditions, sunrise, and sunset for fixed Brooklyn coordinates from [Open-Meteo](https://open-meteo.com/). It checks for updates every 15 minutes while the page is visible. Recent data is cached in session storage. No browser location permission is used. If data expires during an outage, the scene uses approximate New York hours and the temperature disappears.
+- Choose a project title to read its case study or **Try demo** to explore a sample workflow. Demos use temporary sample data in the dialog and reset on close. They do not write to the project apps or send orders.
+- Pip, the animated pixel cat, opens the existing portfolio assistant. It answers from local portfolio content and saves chat history for the current tab.
+- Press the backtick key outside text fields or use the **>_** button in the footer for the portfolio terminal. Type **help** for commands. The up and down arrows recall commands, and Escape closes the terminal. Commands only navigate and display portfolio information.
+
 ## Updating content
 
-Edit the JSON files in `data/` for projects, photos, journal entries, and social links. The first three entries of `showcase` in `script.js` select the featured projects by title and supply their covers and short captions. The project details use the original JSON descriptions.
+Edit the JSON files in `data/` for projects, photos, journal entries, and social links. The first three entries of `showcase` in `script.js` select the featured projects by title and supply their covers and short captions. The matching entries in `studies` in `projects.js` provide the case studies and demos. Projects without a case study use their JSON description.
 
 The résumé workflow regenerates `data/resume.json` from `resume.tex`. The downloadable PDF in `downloads/` is maintained separately.
 

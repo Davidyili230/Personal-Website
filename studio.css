@@ -1,0 +1,228 @@
+/* Brooklyn weather and time of day */
+.skyline { background-image: none }
+.sky-art, .skyline canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.sky-art { background: var(--scene) center / cover; background-position: inherit; transition: filter .5s }
+.skyline[data-scene="Sunrise"] { --scene: url('img/art/sunrise.webp') }
+.skyline[data-scene="Day"] { --scene: url('img/art/day.webp') }
+.skyline[data-scene="Sunset"] { --scene: url('img/art/sunset.webp') }
+.skyline[data-scene="Night"] { --scene: url('img/art/night.webp') }
+.skyline[data-effect="Clouds"] .sky-art { filter: saturate(.86) brightness(.94) }
+.skyline:is([data-effect="Snow"],[data-effect="Rain"]) .sky-art { filter: saturate(.64) brightness(.72) }
+.skyline[data-effect="Fog"] .sky-art { filter: saturate(.55) contrast(.65) }
+.skyline canvas { image-rendering: pixelated }
+.skyline:not([data-scene="Night"][data-effect="Clear"]) .stars { display: none }
+.dark .paused .stars, .dark .paused .stars::before, .dark .paused .stars::after { animation-play-state: paused }
+.hero .wrap { position: relative }
+.location { display: flex; width: fit-content }
+#sky-toggle { display: flex; align-items: center; gap: 6px; min-height: 36px; margin-block: -8px }
+#sky-toggle:hover, #sky-toggle[aria-expanded=true], .weather-panel a, .sky-buttons button { color: var(--accent) }
+#sky-toggle svg:last-child { width: 13px }
+#sky-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg) }
+.weather-panel {
+  position: absolute; margin-top: 12px; z-index: 2; width: min(365px,100%);
+  padding: 15px 20px 19px; background: var(--panel); border: 1px solid var(--edge);
+  border-radius: 16px; box-shadow: 0 18px 60px #03011d50;
+}
+.weather-panel .row { flex-direction: row; align-items: center }
+.weather-panel .icon-button { margin-right: -10px }
+.weather-info, .weather-panel small { color: var(--muted); font-size: 14px }
+.weather-panel .retry { margin-left: 6px }
+.sky-options, .sky-buttons { display: flex; gap: 14px; margin: 14px 0 }
+.sky-options label { flex: 1; font-size: 13px; margin: 0 }
+select {
+  display: block; width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--edge);
+  border-radius: 8px; padding: 10px 7px; margin-top: 6px; font: 500 14px 'DM Sans',sans-serif;
+}
+.sky-buttons { justify-content: space-between; font-size: 14px; font-weight: 600 }
+.sky-buttons button { min-height: 32px }
+.sky-buttons button:disabled { cursor: default; color: var(--muted); opacity: 1 }
+.weather-panel a { text-decoration: underline }
+
+/* Project detail and self-contained samples */
+.demo-launch {
+  position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; font-weight: 650; border-radius: 30px;
+  background: #0b0924dd; color: white; border: 1px solid #ffffff45;
+  backdrop-filter: blur(12px);
+}
+.demo-launch:hover { background: #282044; transform: translateY(-2px) }
+.project-dialog { width: min(680px,94vw); max-height: 90dvh }
+.case { --pad: clamp(20px,3vw,34px) }
+.case-art { position: relative }
+.case-art img { aspect-ratio: 3.6; object-position: center 42%; min-height: 132px }
+.case-art h2 {
+  position: absolute; inset: 0; display: flex; align-items: flex-end;
+  background: linear-gradient(transparent 12%, #07051af2); color: white; padding: 22px var(--pad);
+}
+.case-controls, .case-controls div, .demo-head, .demo-line, .stepper, .choices {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+}
+.case-controls { padding: 0 var(--pad); border-bottom: 1px solid var(--line); font-size: 15px }
+.case-controls div { gap: 24px }
+.case-controls button { color: var(--muted); font-weight: 650; padding: 16px 0; border-bottom: 2px solid transparent }
+.case-controls [aria-pressed=true] { color: var(--accent); border-color: currentColor }
+.case-story, .case-demo { padding: 24px var(--pad) 32px }
+.case-story h3 { margin: 21px 0 5px; font-size: 19px }
+.case-story .chips, .case-story a { margin-top: 12px }
+.demo-head { font: 13px/1.4 var(--mono); color: var(--muted); margin-bottom: 16px }
+.sandbox { background: var(--bg); padding: clamp(16px,2vw,26px); border-radius: 13px; border: 1px solid var(--line) }
+.sandbox h3 { margin-bottom: 6px }
+.sandbox p { font-size: 15px }
+.sandbox .choices { flex-wrap: wrap; gap: 8px; margin: 18px 0; justify-content: flex-start }
+.choices button, .stepper button, .command-list button {
+  color: var(--text); font-size: 14px; font-weight: 600; padding: 7px 13px;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 8px;
+}
+.choices [aria-pressed=true], .stepper button:hover { background: var(--primary); color: var(--on-primary) }
+.demo-line, .sandbox details { border-top: 1px solid var(--line); padding: 13px 0; font-size: 15px }
+.sandbox > p + .demo-line, .reports { margin-top: 18px }
+.sandbox label { margin: 12px 0 }
+.pet-tasks label { display: flex; gap: 10px; align-items: center; cursor: pointer }
+.pet-tasks input { width: 19px; height: 19px; margin: 0; accent-color: var(--accent) }
+.pet-tasks :checked + span { text-decoration: line-through; color: var(--muted) }
+.sandbox progress { width: 100%; accent-color: var(--accent); height: 10px }
+.sandbox output { color: var(--accent); font-weight: 650 }
+.sandbox summary { cursor: pointer; font-weight: 600 }
+.sandbox summary::marker { color: var(--accent) }
+.sandbox details strong { display: block; font-size: 14px; color: var(--accent); margin-block: 9px 4px }
+.sandbox button:disabled { cursor: default }
+.stepper { min-width: 116px; font-variant-numeric: tabular-nums }
+.stepper button { padding: 0; font-size: 18px; width: 38px; height: 38px }
+.preview-scene { margin-top: 16px; aspect-ratio: 2.25; border-radius: 9px }
+.preview-scene + .choices { margin-bottom: 0 }
+
+/* Recruiter view */
+.hiring { padding-block: 56px 76px }
+.hiring-intro { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap }
+.hiring-intro h1 { margin: 6px 0; font-size: clamp(44px,5vw,70px) }
+.eyebrow { font: 600 13px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .11em }
+.hiring-intro .actions { margin: 0 }
+.hiring-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 7%; margin-top: 38px }
+.hiring-grid section { border-top: 1px solid var(--line); padding: 28px 0 38px }
+.hiring-grid h2 { font-size: 27px; margin-bottom: 20px }
+.hiring-grid .section-title { margin: 0 0 8px }
+.hiring-grid .section-title h2 { margin: 0 }
+.short-project {
+  width: 100%; text-align: left; padding: 20px 0; display: flex;
+  align-items: center; gap: 21px; line-height: 1.45;
+}
+.short-project + button { border-top: 1px solid var(--line) }
+.short-project img { width: 22%; aspect-ratio: 1.28; border-radius: 10px }
+.short-project strong, #roles h3 { font: 650 19px/1.3 var(--title); letter-spacing: -.025em }
+.short-project span span { display: block; margin-top: 5px; color: var(--muted); font-size: 15px }
+.short-project .meta { font-size: 13px; color: var(--accent) }
+.short-project svg { margin-left: auto; color: var(--accent) }
+.short-project:hover, #qualifications a:hover { color: var(--accent) }
+#roles article { margin-bottom: 25px }
+#roles p { margin-top: 5px }
+#roles p:last-child { margin-top: 10px }
+#qualifications dl { display: block; font-size: 15px }
+#qualifications dd { margin: 2px 0 14px }
+#qualifications dd:last-child { margin-bottom: 0 }
+#qualifications .meta { margin-top: 10px }
+#qualifications a { display: flex; align-items: center; gap: 12px; margin: 11px 0 }
+#qualifications svg { color: var(--accent) }
+
+/* Hidden keyboard and touch terminal */
+.signature { display: flex; gap: 12px; align-items: center }
+.terminal-trigger { font: 600 15px var(--mono); padding: 9px; color: var(--muted) }
+.terminal-trigger:hover { color: var(--accent) }
+.console { width: min(620px, 94vw); background: #0c0b18; color: #faf7ff; border-color: #484462; color-scheme: dark }
+.console .close { position: absolute; right: 8px; top: 8px; margin: 0; background: #242039; color: white }
+.terminal { font: 14px/1.7 var(--mono); display: flex; flex-direction: column }
+.terminal h2 { font: 600 15px/1.5 var(--mono); letter-spacing: 0; border-bottom: 1px solid #322e44; padding: 18px 19px }
+.terminal h2 span { color: #c1a8ff }
+.terminal [role=log] { padding: 18px; height: min(275px, 37dvh); overflow: auto; overflow-wrap: anywhere }
+.terminal [role=log]:focus-visible { outline-offset: -4px }
+.terminal a { display: block; color: #ccb8ff; text-decoration: underline; text-underline-offset: 3px }
+.terminal .echo, .prompt { color: #93efd0 }
+.terminal .echo { margin-top: 12px }
+.prompt { display: flex; align-items: center; padding: 4px 16px; border-block: 1px solid #322e44; background: #16142a }
+.prompt input { color: white; border: none; background: transparent; margin: 0; font-family: inherit; min-width: 0 }
+.prompt input::placeholder { color: #b2abc9 }
+.prompt input:focus-visible { outline: none }
+.prompt:focus-within { border-color: #93efd0 }
+.prompt button { padding: 8px }
+.command-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 15px }
+.command-list button { background: #201e34; color: #e5ddfe; border-color: #494463; padding: 5px 9px; font-size: 13px }
+.command-list button:hover { background: #403565 }
+
+/* Pip */
+.pip { width: 46px; height: 46px }
+.chat-bubble-btn[aria-expanded=false] {
+  background: #262044; border: 1px solid #c0a8ff;
+  box-shadow: 0 4px 20px #12062255, 0 0 0 5px #ab81ff22;
+  width: 62px; height: 62px;
+}
+.chat-bubble-btn .pip { width: 52px; height: 52px }
+.pip-tail { transform-origin: 24px 26px }
+.pip-eyes { transform-origin: 15px 14px }
+@media (prefers-reduced-motion: no-preference) {
+  .pip-eyes { animation: blink 5s steps(1) infinite }
+  .chat-bubble-btn:hover .pip-tail, .listening .pip-tail { animation: wag .5s steps(3) infinite alternate }
+  .chat-bubble-btn:hover .pip, .answered { animation: hop .6s steps(6) }
+  .thinking { animation: nod .3s steps(3) infinite alternate }
+  .listening { transform: rotate(-6deg) }
+}
+@keyframes blink { 0%,94%,97%,100% { transform: scaleY(1) } 95% { transform: scaleY(.2) } }
+@keyframes wag { from { transform: rotate(-12deg) } to { transform: rotate(25deg) } }
+@keyframes hop { 25% { transform: translateY(-6px) } 55% { transform: translateY(0) } 75% { transform: translateY(-3px) } }
+@keyframes nod { to { transform: translateY(2px) rotate(8deg) } }
+
+@media (max-width: 1100px) {
+  .chat-bubble-btn[aria-expanded=false] { background: transparent; width: 40px; height: 40px; border: 0; box-shadow: none }
+  .chat-bubble-btn .pip { width: 37px; height: 37px }
+  #navigation { gap: 20px }
+  .bar { grid-template-columns: auto 1fr auto }
+  #navigation { justify-content: center }
+}
+@media (min-width:741px) and (max-width:860px) {
+  .bar { display: flex; justify-content: space-between }
+  #menu { display: inline-flex }
+  #navigation { display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--bg); padding: 16px var(--gutter); box-shadow: 0 24px 32px #03031135 }
+  #navigation.open { display: grid; gap: 4px; justify-content: stretch }
+  #navigation [aria-current]::after { display: none }
+}
+@media (max-width: 900px) {
+  .hiring-grid { grid-template-columns: 1fr; gap: 0 }
+  .hiring { padding-block: 38px 60px }
+}
+@media (max-width: 740px) {
+  #navigation { gap: 0; justify-content: stretch }
+  .location { gap: 6px; font-size: 12px }
+  .location .separator { margin-inline: 2px }
+  #sky-toggle { gap: 4px }
+  .skyline::after { background: linear-gradient(180deg, var(--sky), color-mix(in srgb,var(--sky) 86%,transparent) 13%, transparent 36%), linear-gradient(0deg, var(--bg), transparent 21%) }
+  .case-controls { font-size: 14px }
+  .case-controls div { gap: 14px }
+  .case-controls a { gap: 3px }
+  .case-controls a svg { width: 16px }
+  .short-project { align-items: flex-start; gap: 14px }
+  .short-project img { width: 23%; aspect-ratio: 1 }
+  .short-project svg { display: none }
+  .hiring-intro .actions { gap: 10px }
+  .hiring-intro .button { padding-inline: 13px }
+  .hiring-intro p { font-size: 15px }
+  .short-project span span { font-size: 14px }
+  .short-project .meta { font-size: 12px }
+  .sky-options select, .sandbox select { font-size: 16px }
+  .sky-options { flex-direction: column; gap: 8px }
+}
+@media (max-width: 390px) {
+  .location { gap: 5px }
+  .location .separator { margin: 0 }
+  .location > svg, .case-controls a svg, .hiring-intro .button svg { display: none }
+  .case { --pad: 14px }
+  .case-controls { font-size: 13px }
+  .demo-head { font-size: 11px }
+  .terminal h2 { font-size: 13px; padding-inline: 14px 50px }
+  .signature { gap: 2px }
+  .signature, footer .more { font-size: 12px }
+}
+@media print {
+  .hiring { padding: 0 }
+  .hiring .actions, .hiring .more { display: none }
+  .hiring-grid { grid-template-columns: 1.6fr 1fr; gap: 4% }
+  .hiring-grid section { padding-block: 12px }
+  .hiring-grid section, .short-project { break-inside: avoid }
+}

@@ -62,15 +62,6 @@ for (const type of ['click', 'focusin']) {
   });
 }
 
-if ($('#ny-time')) {
-  const clock = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-  });
-  function tick() { $('#ny-time').textContent = clock.format(new Date()); }
-  tick();
-  setInterval(tick, 10000);
-}
-
 // Keep one data source for the page and assistant.
 const requests = new Map();
 function loadData(name) {
@@ -149,24 +140,7 @@ function showDetail(content) {
   dialog.onclose = () => dialog.remove();
   document.body.append(dialog);
   dialog.showModal();
-}
-
-function showProject(project) {
-  const { title, status, updated, link, tech, description } = project;
-  const action = status === 'Video Demo' ? 'Watch demo' : 'Visit site';
-  showDetail(`<article>
-    <img src="${art(project)}" alt="">
-    <div class="detail-body">
-      <p class="meta">${status} · Updated ${dateLabel(updated)}</p>
-      <h2 id="detail-title">${title}</h2>
-      <p>${description}</p>
-      ${chips(tech)}
-      <div class="actions">
-        <a class="button" href="${link}" ${newTab}>${action} ${icon('external')}</a>
-        ${title === 'Personal Website' ? `<a class="more" href="https://github.com/Davidyili230/Personal-Website" ${newTab}>Source code ${icon('github')}</a>` : ''}
-      </div>
-    </div>
-  </article>`);
+  return dialog;
 }
 
 const grid = $('#projectsGrid');
@@ -181,8 +155,13 @@ renderData(grid, 'projects', ({ projects, lastUpdated }) => {
           <p>${showcase[title]?.[1] || description}</p>
           ${chips(tech)}
         </div>
+        ${studies[title] ? `<button class="demo-launch" aria-haspopup="dialog" aria-label="Try demo for ${title}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Try demo</button>` : ''}
       </article>`).join('');
-    grid.querySelectorAll('button').forEach((button, i) => button.onclick = () => showProject(list[i]));
+    grid.querySelectorAll('.project-body button').forEach((button, i) => button.onclick = () => showProject(list[i]));
+    grid.querySelectorAll('.project').forEach((card, i) => {
+      const demo = card.querySelector('.demo-launch');
+      if (demo) demo.onclick = () => showProject(list[i], true);
+    });
   }
   if ($('#featured')) {
     const selected = Object.keys(showcase).slice(0, 3)
@@ -283,7 +262,7 @@ renderData($('#resume'), 'resume', data => {
     </div>`;
 });
 
-const form = $('form');
+const form = $('.contact form');
 if (form) {
   $('#copy').onclick = async () => {
     const email = $('.methods a').textContent.trim();
